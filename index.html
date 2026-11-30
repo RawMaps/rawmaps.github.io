@@ -561,7 +561,6 @@ a.tcard,.refplace .nm,.refplace>a{color:var(--ink);text-decoration:none}
       <button class="back" id="backBtn" type="button" aria-label="Volver a tus mapas"><svg><use href="#i-home"/></svg></button>
       <div class="brand"><div class="logo" id="tTitle"></div><div class="trip" id="tSub"></div></div>
       <button class="cb" id="rainBtn" type="button" aria-pressed="false" aria-label="Si llueve"><svg><use href="#i-rain"/></svg></button>
-      <button class="cb" id="mapBtn" type="button" title="MyMaps" aria-label="MyMaps"><svg><use href="#i-exp"/></svg></button>
       <button class="cb" id="tripBtn" type="button" aria-label="El viaje"><svg><use href="#i-cal"/></svg></button>
     </div>
     <nav id="days" aria-label="Días"></nav>
@@ -726,13 +725,12 @@ function renderMappedDay() {
   });
   const rainy=d.brief.find(b=>b.h.includes('☔'));
   el.innerHTML='<section class="dhero"><div class="eyebrow">'+refText('Día ','Day ')+(day+1)+' / '+D.length+' · '+esc(date)+'</div><h2>'+esc(d.title)+'</h2><div class="chips2"><span>'+ic('pin')+esc(r.name)+'</span></div></section>'+
-    '<div class="refactions mapped-actions"><button class="btn" type="button" id="dayRoute">'+ic('go')+refText('Ruta del día',"Day’s route")+'</button><button class="btn" type="button" id="dMap">'+ic('exp')+'MyMaps</button></div>'+
+    '<div class="refactions mapped-actions"><button class="btn" type="button" id="dayRoute">'+ic('go')+refText('Ruta del día',"Day’s route")+'</button></div>'+
     (LANG==='en'?'<p class="mapped-source">Original map notes and place names are in Spanish.</p>':'')+
     briefHtml(d,false)+(rainMode&&rainy?'<div class="rnote">'+ic('rain')+'<span>'+rainy.lines.map(esc).join(' ')+'</span></div>':'')+
     '<div class="sect">'+refText('Paradas del día','Daily stops')+'<span>'+d.stops.length+'</span></div><div id="mappedStops">'+mappedPins(d.stops)+'</div>'+
     '<details class="brief"><summary>'+ic('info')+refText('Alternativas de este tramo','Alternatives in this region')+'</summary><div class="bs" id="mappedAlternatives">'+mappedPins(r.alternatives)+'</div></details>';
   $('dayRoute').onclick=()=>openRegionalMap(r,view,d.stops,null,'google');
-  $('dMap').onclick=()=>openRegionalMap(r,view,d.stops);
   if(!r.alternatives.length)$('mappedAlternatives').parentElement.hidden=true;
   scoped($('mappedStops'),d.stops);
   scoped($('mappedAlternatives'),r.alternatives);
@@ -1017,7 +1015,7 @@ function openFull(i,initialView='mymaps'){
   const google=stop?(stop.mapUrl||gmSearch(stop.ll.join(','))):d.mapOnly||!P.pts||P.pts.length<2?googleArea([...center.ll,center.z]):dayDirections(d);
   openMapViews(stop?.name||T.title,mid?regionalUrl({mid},[...center.ll,center.z]):null,google,false,P.seq.filter(s=>!isMeal(s)&&!s.transport),stop,initialView);
 }
-$('mapBtn').onclick=()=>openFull(0); $('mapX').onclick=()=>{$('mapOv').hidden=true; $('fullmap').removeAttribute('src')};
+$('mapX').onclick=()=>{$('mapOv').hidden=true; $('fullmap').removeAttribute('src')};
 
 const PAL=[["militar", "Verde militar", "Army green", "#a4af6b", "#3c4130", "#6b7836", "#dde0c8"], ["lima", "Lima", "Lime", "#b5e33a", "#1f4d2b", "#2f7d32", "#d4f0a8"], ["azul", "Azul", "Blue", "#7fb2f0", "#1f3a5f", "#2563a8", "#d3e3f7"], ["ocre", "Ocre", "Ochre", "#d4a64a", "#4a3b1c", "#9a6b12", "#efe0bb"], ["naranja", "Naranja", "Orange", "#f08a3c", "#5a2e14", "#c2561a", "#fad9c2"], ["fucsia", "Fucsia", "Fuchsia", "#e85aa8", "#5a1d42", "#b8287a", "#f6d3e6"], ["lavanda", "Lavanda", "Lavender", "#b9a7f0", "#3b3456", "#6b56c4", "#e3dcfa"], ["menta", "Menta", "Mint", "#8fd9c0", "#24473f", "#2f8a6e", "#cdeee2"]];
 function curAccent(){return document.documentElement.getAttribute('data-accent')||'militar'}
@@ -1045,11 +1043,11 @@ applyTheme(document.documentElement.getAttribute('data-theme')||'dark');
 function refresh(){
   if(T.kind==='mapped'){
     idx=0; P={seq:[],pts:[]}; renderDays(); renderMappedDay(); save();
-    $('rainBtn').setAttribute('aria-pressed',rainMode); $('mapBtn').hidden=false; $('stopOv').hidden=true;
+    $('rainBtn').setAttribute('aria-pressed',rainMode); $('stopOv').hidden=true;
     tr($('trip')); return;
   }
   P=planDay(D[day]); clampIdx(); renderDays(); renderDay(); save();
-  $('rainBtn').setAttribute('aria-pressed',rainMode); $('mapBtn').hidden=!curMid();
+  $('rainBtn').setAttribute('aria-pressed',rainMode);
   if(idx>0){ renderStop(); $('stopOv').hidden=false } else $('stopOv').hidden=true;
   tr($('trip')); tr($('stopOv'));
 }
@@ -1126,8 +1124,7 @@ function renderDay(){
       ${P.seq.length?`<div class="htl"><div class="hpr"><button class="hnb" type="button" id="hPrev" aria-label="Anterior">${ic('l')}</button><div class="hprog" id="hprog"><div class="ln"></div><div class="fill" id="hfill"></div><div class="dots" id="hdots"></div></div><button class="hnb" type="button" id="hNext" aria-label="Siguiente">${ic('r')}</button></div><button class="hcur" type="button" id="hcur"></button></div>`:''}
     </section>
     <div class="acts2 acts3">
-      ${places.length||P.pts?.length?`<button class="btn" type="button" id="dayRoute">${ic('go')}Ruta del día</button>`:''}
-      ${curMid()?`<button class="btn" type="button" id="dMap">${ic('exp')}MyMaps</button>`:''}
+      ${places.length||P.pts?.length||curMid()?`<button class="btn" type="button" id="dayRoute">${ic('go')}Ruta del día</button>`:''}
       ${stay(d)&&!X?`<a class="btn" href="${stayLink(stay(d))}" target="_blank" rel="noopener">${ic('home')}Volver al alojamiento</a>`:''}
     </div>
     ${al.length?`<ul class="alerts">${al.join('')}</ul>`:''}
@@ -1141,7 +1138,6 @@ function renderDay(){
   const st=$('st'); if(st) st.onchange=()=>{const all=store.get(`rm5-${T.id}-start`,{}); all[d.key]=st.value; store.set(`rm5-${T.id}-start`,all); refresh()};
   const mN=$('mN'); if(mN){ mN.onclick=()=>setRain(false); $('mR').onclick=()=>setRain(true) }
   const route=$('dayRoute'); if(route) route.onclick=()=>openFull(0,'google');
-  const dm=$('dMap'); if(dm) dm.onclick=()=>openFull(0);
   const options=$('regionalOptions');
   if(options)options.querySelectorAll('[data-map-pin]').forEach(b=>b.onclick=()=>{const r=T.regions[d.region];openRegionalMap(r,[...r.alternatives[Number(b.dataset.mapPin)].ll,16],r.alternatives,r.alternatives[Number(b.dataset.mapPin)])});
   if(P.seq.length) heroInit(d,fx);
