@@ -242,12 +242,12 @@ p.why{margin:0 0 14px;font-size:15.5px;line-height:1.6;color:var(--ink)}
 .ovh .t{flex:1;font-weight:700;font-size:17px;text-align:center;margin-right:54px}
 .ovb{flex:1;min-height:0;overflow-y:auto;padding:4px 16px calc(var(--sb) + 30px)}
 #fullmap{flex:1;border:0;width:100%;min-height:0}
-#visitNav{flex:none;padding:8px 14px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+#visitNav{flex:none;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:linear-gradient(150deg,var(--cream),var(--bg) 72%);box-shadow:0 -4px 18px rgba(0,0,0,.12)}
 #visitNumbers{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;padding:3px}
-#visitNumbers button{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-weight:700;font-size:18px;cursor:pointer}
-#visitNumbers button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#visitNumbers button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass2);color:var(--ink);box-shadow:inset 0 1px 0 var(--hi);font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}
+#visitNumbers button[aria-current=step],#mapActions button[aria-pressed="true"]{background:var(--grad);color:var(--on-grad);border-color:transparent;box-shadow:inset 0 1px 0 var(--hi)}
 #visitTools{display:flex;align-items:center;gap:8px;margin-top:6px}
-#visitSelect{flex:1;min-width:0;width:0;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 8px;background:var(--bg);color:var(--ink);font:inherit}
+#visitSelect{flex:1;min-width:0;width:0;height:44px;border:1px solid var(--line);border-radius:22px;padding:0 12px;background:var(--glass2);color:var(--ink);font:inherit}
 #visitGo{padding:0 12px;margin:0;height:44px;flex:none}
 .dlist{display:grid;gap:8px}
 .drow{display:grid;grid-template-columns:48px minmax(0,1fr) 20px;gap:12px;align-items:center;padding:12px 14px;border-radius:20px;background:var(--surface);border:1px solid var(--line);text-align:left;width:100%}
@@ -312,7 +312,7 @@ a.tcard,.refplace .nm,.refplace>a{color:var(--ink);text-decoration:none}
 #mapExternal{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--ink);text-decoration:none}
 #mapActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;flex-shrink:0;margin:0 16px 12px;padding:4px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
 #mapActions button{min-height:44px;padding:6px 4px;border:0;border-radius:13px;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-#mapActions button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:750}
+#mapActions button[aria-pressed="true"]{font-weight:750}
 #mapActions button:focus-visible,#mapExternal:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .legend-body{font-size:14px;color:var(--ink2);line-height:1.45}
 .legend-body h4{color:var(--ink);margin:12px 0 4px}
@@ -561,7 +561,7 @@ a.tcard,.refplace .nm,.refplace>a{color:var(--ink);text-decoration:none}
       <button class="back" id="backBtn" type="button" aria-label="Volver a tus mapas"><svg><use href="#i-home"/></svg></button>
       <div class="brand"><div class="logo" id="tTitle"></div><div class="trip" id="tSub"></div></div>
       <button class="cb" id="rainBtn" type="button" aria-pressed="false" aria-label="Si llueve"><svg><use href="#i-rain"/></svg></button>
-      <button class="cb" id="mapBtn" type="button" aria-label="Mapa"><svg><use href="#i-exp"/></svg></button>
+      <button class="cb" id="mapBtn" type="button" title="MyMaps" aria-label="MyMaps"><svg><use href="#i-exp"/></svg></button>
       <button class="cb" id="tripBtn" type="button" aria-label="El viaje"><svg><use href="#i-cal"/></svg></button>
     </div>
     <nav id="days" aria-label="Días"></nav>
@@ -575,7 +575,7 @@ a.tcard,.refplace .nm,.refplace>a{color:var(--ink);text-decoration:none}
   </section>
   <section class="ov" id="tripOv" hidden><div class="ovh"><button class="cb" id="tripX" type="button" aria-label="Cerrar"><svg><use href="#i-l"/></svg></button><div class="t">El viaje</div></div><div class="ovb" id="tripB"></div></section>
   <section class="ov" id="refOv" hidden><div class="ovh"><a class="cb" href="#" id="refBack" aria-label="Volver a tus mapas"><svg><use href="#i-l"/></svg></a><div class="t" id="refTitle"></div></div><div class="ovb" id="refBody"></div></section>
-  <section class="ov" id="mapOv" hidden><div class="ovh"><button class="cb" id="mapX" type="button" aria-label="Cerrar"><svg><use href="#i-l"/></svg></button><div class="t" id="mapTitle">Mapa</div><a class="cb" id="mapExternal" target="_blank" rel="noopener" data-external-map><svg aria-hidden="true"><use href="#i-exp"/></svg></a></div><div id="mapActions" role="group"><button type="button" id="mapCustom">MyMaps</button><button type="button" id="mapStandard">Google</button></div><details class="refguide" id="mapGuide" hidden></details><iframe id="fullmap" title="Mapa completo"></iframe><nav id="visitNav" hidden><div id="visitNumbers"></div><div id="visitTools"><select id="visitSelect"></select><a class="btn" id="visitGo" target="_blank" rel="noopener" data-external-map hidden></a></div></nav></section>
+  <section class="ov" id="mapOv" hidden><div class="ovh"><button class="cb" id="mapX" type="button" aria-label="Cerrar"><svg><use href="#i-l"/></svg></button><div class="t" id="mapTitle">Mapa</div><a class="cb" id="mapExternal" target="_blank" rel="noopener" data-external-map><svg aria-hidden="true"><use href="#i-exp"/></svg></a></div><div id="mapActions" role="group"><button type="button" id="mapCustom">MyMaps</button><button type="button" id="mapStandard">Google</button></div><details class="refguide" id="mapGuide" hidden></details><iframe id="fullmap" title="Mapa completo"></iframe><nav id="visitNav" hidden><div id="visitNumbers"></div><div id="visitTools"><select id="visitSelect"></select><a class="btn cream" id="visitGo" target="_blank" rel="noopener" data-external-map hidden></a></div></nav></section>
 </div>
 <div class="vw" id="vw" hidden role="dialog" aria-modal="true">
   <div class="top"><span id="vwT"></span><button class="cb" id="vwX" type="button" aria-label="Cerrar">✕</button></div>
@@ -687,9 +687,9 @@ function regionalUrl(region, view, embedded=false) {
   return 'https://www.google.com/maps/d/'+(embedded?'embed':'viewer')+'?'+params;
 }
 
-function openRegionalMap(region, view, visits, focus=null) {
+function openRegionalMap(region, view, visits, focus=null, initialView='mymaps') {
   const google=view[2]>=16?gmSearch(view.slice(0,2).join(',')):googleArea(view);
-  openMapViews(region.name,regionalUrl(region,view),google,false,visits,focus);
+  openMapViews(region.name,regionalUrl(region,view),google,false,visits,focus,initialView);
 }
 
 function mappedPins(pins) {
@@ -726,11 +726,12 @@ function renderMappedDay() {
   });
   const rainy=d.brief.find(b=>b.h.includes('☔'));
   el.innerHTML='<section class="dhero"><div class="eyebrow">'+refText('Día ','Day ')+(day+1)+' / '+D.length+' · '+esc(date)+'</div><h2>'+esc(d.title)+'</h2><div class="chips2"><span>'+ic('pin')+esc(r.name)+'</span></div></section>'+
-    '<div class="refactions mapped-actions"><button class="btn cream" type="button" id="dMap">'+ic('exp')+refText('Abrir mapa del día','Open day map')+'</button><a class="btn" target="_blank" rel="noopener" href="'+esc(regionalUrl(r,view))+'">Google My Maps '+ic('go')+'</a></div>'+
+    '<div class="refactions mapped-actions"><button class="btn" type="button" id="dayRoute">'+ic('go')+refText('Ruta del día',"Day’s route")+'</button><button class="btn" type="button" id="dMap">'+ic('exp')+'MyMaps</button></div>'+
     (LANG==='en'?'<p class="mapped-source">Original map notes and place names are in Spanish.</p>':'')+
     briefHtml(d,false)+(rainMode&&rainy?'<div class="rnote">'+ic('rain')+'<span>'+rainy.lines.map(esc).join(' ')+'</span></div>':'')+
     '<div class="sect">'+refText('Paradas del día','Daily stops')+'<span>'+d.stops.length+'</span></div><div id="mappedStops">'+mappedPins(d.stops)+'</div>'+
     '<details class="brief"><summary>'+ic('info')+refText('Alternativas de este tramo','Alternatives in this region')+'</summary><div class="bs" id="mappedAlternatives">'+mappedPins(r.alternatives)+'</div></details>';
+  $('dayRoute').onclick=()=>openRegionalMap(r,view,d.stops,null,'google');
   $('dMap').onclick=()=>openRegionalMap(r,view,d.stops);
   if(!r.alternatives.length)$('mappedAlternatives').parentElement.hidden=true;
   scoped($('mappedStops'),d.stops);
@@ -983,7 +984,7 @@ function setupVisitNav(visits,focus,overview,title){
   select.onchange=()=>show(Number(select.value));
   return ()=>show(current);
 }
-function openMapViews(title,viewer,google,showGuide=false,visits=[],focus=null){
+function openMapViews(title,viewer,google,showGuide=false,visits=[],focus=null,initialView='mymaps'){
   const frame=$('fullmap'),external=$('mapExternal'),custom=$('mapCustom'),standard=$('mapStandard');
   const showVisits=setupVisitNav(visits,focus,google,title);
   $('mapTitle').textContent=title;
@@ -1004,16 +1005,17 @@ function openMapViews(title,viewer,google,showGuide=false,visits=[],focus=null){
   }
   custom.onclick=()=>select(true);
   standard.onclick=()=>select(false);
-  select(true);
+  custom.disabled=!viewer;
   $('mapOv').hidden=false;
+  select(Boolean(viewer) && initialView==='mymaps');
 }
-function openFull(i){
+function openFull(i,initialView='mymaps'){
   const d=D[day];
-  if(T.kind==='mapped'){openRegionalMap(T.regions[d.region],mappedCenter(d),d.stops);return}
-  const mid=curMid(); if(!mid)return;
+  if(T.kind==='mapped'){openRegionalMap(T.regions[d.region],mappedCenter(d),d.stops,null,initialView);return}
+  const mid=curMid();
   const center=centerFor(i),stop=P.seq[i-1];
   const google=stop?(stop.mapUrl||gmSearch(stop.ll.join(','))):d.mapOnly||!P.pts||P.pts.length<2?googleArea([...center.ll,center.z]):dayDirections(d);
-  openMapViews(stop?.name||T.title,regionalUrl({mid},[...center.ll,center.z]),google,false,P.seq.filter(s=>!isMeal(s)&&!s.transport),stop);
+  openMapViews(stop?.name||T.title,mid?regionalUrl({mid},[...center.ll,center.z]):null,google,false,P.seq.filter(s=>!isMeal(s)&&!s.transport),stop,initialView);
 }
 $('mapBtn').onclick=()=>openFull(0); $('mapX').onclick=()=>{$('mapOv').hidden=true; $('fullmap').removeAttribute('src')};
 
@@ -1124,8 +1126,8 @@ function renderDay(){
       ${P.seq.length?`<div class="htl"><div class="hpr"><button class="hnb" type="button" id="hPrev" aria-label="Anterior">${ic('l')}</button><div class="hprog" id="hprog"><div class="ln"></div><div class="fill" id="hfill"></div><div class="dots" id="hdots"></div></div><button class="hnb" type="button" id="hNext" aria-label="Siguiente">${ic('r')}</button></div><button class="hcur" type="button" id="hcur"></button></div>`:''}
     </section>
     <div class="acts2 acts3">
-      ${P.pts&&P.pts.length>1&&!X&&!d.mapOnly?`<a class="btn" href="${esc(dayDirections(d))}" target="_blank" rel="noopener">${ic('go')}Ruta del día</a>`:''}
-      ${curMid()?`<button class="btn" type="button" id="dMap">${ic('exp')}Mapa</button>`:''}
+      ${places.length||P.pts?.length?`<button class="btn" type="button" id="dayRoute">${ic('go')}Ruta del día</button>`:''}
+      ${curMid()?`<button class="btn" type="button" id="dMap">${ic('exp')}MyMaps</button>`:''}
       ${stay(d)&&!X?`<a class="btn" href="${stayLink(stay(d))}" target="_blank" rel="noopener">${ic('home')}Volver al alojamiento</a>`:''}
     </div>
     ${al.length?`<ul class="alerts">${al.join('')}</ul>`:''}
@@ -1138,6 +1140,7 @@ function renderDay(){
     ${opts.length&&!X?`<div class="sect">Dónde comer y opcionales<span>fuera del horario</span></div><div class="dlist">${opts.map(s=>`<div class="drow"><span class="d">${ic(s.kindOf==='food'||s.kindOf==='bar'?'fork':'info')}</span><span><span class="nm">${esc(short(s.name))}</span><span class="s">${esc(OPTLBL[s.kindOf]||'Opcional')}${s.price?' · '+esc(s.price):''}</span><span class="s">${esc(s.text)}</span></span><span></span></div>`).join('')}</div>`:''}`;
   const st=$('st'); if(st) st.onchange=()=>{const all=store.get(`rm5-${T.id}-start`,{}); all[d.key]=st.value; store.set(`rm5-${T.id}-start`,all); refresh()};
   const mN=$('mN'); if(mN){ mN.onclick=()=>setRain(false); $('mR').onclick=()=>setRain(true) }
+  const route=$('dayRoute'); if(route) route.onclick=()=>openFull(0,'google');
   const dm=$('dMap'); if(dm) dm.onclick=()=>openFull(0);
   const options=$('regionalOptions');
   if(options)options.querySelectorAll('[data-map-pin]').forEach(b=>b.onclick=()=>{const r=T.regions[d.region];openRegionalMap(r,[...r.alternatives[Number(b.dataset.mapPin)].ll,16],r.alternatives,r.alternatives[Number(b.dataset.mapPin)])});
@@ -1156,7 +1159,7 @@ function heroInit(d,fx){
   pr.addEventListener('pointerup',()=>on=false); pr.addEventListener('pointercancel',()=>on=false);
   $('hPrev').onclick=()=>{ if(hsel>0){hsel--; heroUpd(d,fx)} };
   $('hNext').onclick=()=>{ if(hsel<P.seq.length){hsel++; heroUpd(d,fx)} };
-  $('hcur').onclick=()=>{ if(hsel>0){idx=hsel; refresh()} else if(d.mapOnly)openFull(0);else if(P.pts&&P.pts.length>1) previewPlace(dayDirections(d),'Ruta del día') };
+  $('hcur').onclick=()=>{ if(hsel>0){idx=hsel; refresh()} else if(P.seq.length||P.pts?.length)openFull(0,'google') };
   heroUpd(d,fx);
 }
 function heroUpd(d,fx){
@@ -1164,7 +1167,7 @@ function heroUpd(d,fx){
   $('hdots').innerHTML=`<span class="dt ${k>0?'done':''} ${k===0?'cur':''}" style="left:0%"></span>`+P.seq.map((s,i)=>`<span class="dt ${isMeal(s)?'meal':''} ${i+1<k?'done':''} ${i+1===k?'cur':''}" style="left:${(i+1)/n*100}%"></span>`).join('');
   $('hfill').style.width=`calc((100% - 22px) * ${n?k/n:0})`; $('hPrev').disabled=k<=0; $('hNext').disabled=k>=n;
   const b=$('hcur');
-  if(k===0){ b.innerHTML=`<span class="l"><span>${esc(T.kind==='road'?'Sales':'Empiezas el día')}</span>${d.travel?'':' · '+startOf(d)}</span><span class="n">${esc((T.kind==='road'||d.travel)&&d.from?'Sales de '+d.from:'Empiezas el día')}</span><span class="s">${d.mapOnly?'Google My Maps':P.pts&&P.pts.length>1?'Ruta del día en Google Maps':''}</span><span class="ar">${ic('go')}</span>` }
+  if(k===0){ b.innerHTML=`<span class="l"><span>${esc(T.kind==='road'?'Sales':'Empiezas el día')}</span>${d.travel?'':' · '+startOf(d)}</span><span class="n">${esc((T.kind==='road'||d.travel)&&d.from?'Sales de '+d.from:'Empiezas el día')}</span><span class="s">${P.seq.length||P.pts?.length?'Ruta del día en Google Maps':''}</span><span class="ar">${ic('go')}</span>` }
   else{ const s=P.seq[k-1], t=P.times[s.id]; const lbl=fx&&fx.i===k-1&&fx.lbl!=='Empiezas por'?fx.lbl:(k===1?'Empiezas por':'Parada');
     const meta=[isX(d)?OPTLBL[s.kindOf]:stopTime(t),stopDuration(s),s.price].filter(Boolean).join(' · ');
     b.innerHTML=`<span class="l"><span>${esc(lbl)}</span> · <span class="ct">${k} de ${n}</span></span><span class="n">${esc(short(clean(s.name)))}</span>${meta?`<span class="s">${esc(meta)}</span>`:''}<span class="ar">${ic('exp')}</span>` }
