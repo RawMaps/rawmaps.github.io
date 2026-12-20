@@ -867,25 +867,70 @@ p {
   color: var(--accent);
   width: 18px;
 }
+#itinerary {
+  --indent: 72px;
+  margin: 14px 0;
+  border: none;
+}
+#itinerary header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 6px;
+}
+#itinerary h2 {
+  font-size: 20px;
+  letter-spacing: -0.65px;
+}
+#showBookings {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+#showBookings svg {
+  width: 16px;
+}
 .timeline {
-  border-top: 1px solid var(--line);
-  margin: 18px 0;
+  list-style: none;
+  padding: 0;
+  margin: 4px 0;
+}
+.step {
+  position: relative;
+  padding: 13px 0;
+}
+.step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 23px;
+  bottom: -23px;
+  left: 56px;
+  width: 1px;
+  background: var(--line);
+  pointer-events: none;
 }
 .line {
+  position: relative;
   display: grid;
   width: 100%;
-  grid-template-columns: 47px 16px 1fr 16px;
-  gap: 9px;
-  position: relative;
-  padding: 15px 0 12px;
-  line-height: 1.28;
+  grid-template-columns: 44px 12px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  line-height: 1.32;
+}
+button.line {
+  min-height: 44px;
 }
 .line svg {
   width: 16px;
   color: var(--muted);
 }
 .line time {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 15px;
 }
 .line b {
@@ -894,29 +939,19 @@ p {
   font-weight: 600;
 }
 .line .pin {
-  position: relative;
   width: 9px;
   height: 9px;
-  margin: 5px 0 0 3px;
+  margin-top: 5px;
   background: var(--bg);
   border: 1.5px solid var(--muted);
   border-radius: 50%;
 }
-.line:not(:last-child):before {
-  content: '';
-  position: absolute;
-  top: 29px;
-  bottom: -20px;
-  left: 63px;
-  width: 1px;
-  background: var(--line);
-}
-.line.first .pin {
+.first .pin {
   border-color: var(--mark);
   background: var(--mark);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--mark) 15%, transparent);
 }
-.line.first time,
+.first .line time,
 .active {
   color: var(--accent);
 }
@@ -950,14 +985,6 @@ p {
 .dates button {
   min-width: calc(100% / 7);
   scroll-snap-align: start;
-}
-.timeline .line {
-  padding-top: 12px;
-  padding-bottom: 9px;
-}
-.line:not(:last-child):before {
-  top: 26px;
-  bottom: -17px;
 }
 .entry {
   min-height: 71px;
@@ -1155,9 +1182,6 @@ select {
   font-size: 14px;
   font-weight: 600;
   background: var(--soft);
-}
-.timeline .line {
-  grid-template-columns: 47px 16px 1fr auto;
 }
 .line img {
   width: 51px;
@@ -1771,7 +1795,6 @@ select {
   margin-left: auto;
 }
 .forecast[open] summary svg:last-child,
-.booking[open] > summary svg:last-child,
 .dining[open] > summary svg:last-child {
   transform: rotate(180deg);
 }
@@ -1835,7 +1858,8 @@ select {
 }
 .forecast footer,
 .dining footer,
-.booking > div {
+#brief footer,
+.tomorrow {
   display: flex;
   align-items: center;
   gap: 0 18px;
@@ -1846,7 +1870,8 @@ select {
 }
 .forecast footer a,
 .forecast footer button,
-.booking a {
+.booking a,
+#brief footer a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -1855,7 +1880,7 @@ select {
   padding: 0;
 }
 
-.booking .agenda-row {
+.booking > .agenda-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -1875,7 +1900,7 @@ select {
   font-size: 13px;
   white-space: nowrap;
 }
-.agenda-row span {
+.booking > .agenda-row span {
   overflow-wrap: anywhere;
 }
 
@@ -1901,7 +1926,6 @@ select {
   }
 }
 
-.dining,
 .dining article {
   border-top: 1px solid var(--line);
 }
@@ -1933,34 +1957,89 @@ select {
   font-size: 16px;
   text-overflow: ellipsis;
 }
-.dining article:first-of-type {
-  margin-top: 14px;
-  color: var(--accent);
+.step-time > span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+  white-space: nowrap;
 }
-
-.reservation-shortcut {
+.step-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  width: 100%;
-  gap: 8px;
-  border-radius: 14px;
-  background: var(--soft);
-  color: var(--fg);
-  padding: 12px;
-  min-height: 48px;
-  margin: 12px 0;
-  font-size: 14px;
+  column-gap: 16px;
+  margin-left: var(--indent);
 }
-.reservation-shortcut span {
-  margin-left: auto;
+.step .line small {
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 550;
+  margin: 3px 0 0;
+}
+.step .confirmed,
+.step .table-booked {
+  color: var(--green);
+}
+.step-actions a,
+#brief footer a,
+.dining a,
+.tomorrow a {
+  font-size: 13px;
+  text-decoration: none;
+}
+.step-actions a {
+  min-width: 40px;
+}
+#itinerary .step-note,
+#itinerary .rain {
+  padding-left: var(--indent);
+  margin: 4px 0 0;
+  color: var(--fg);
+  text-wrap: pretty;
+}
+#itinerary .rain {
   color: var(--accent);
 }
-.reservation-shortcut svg {
+.dining {
+  position: relative;
+  max-width: 100%;
+}
+.dining summary {
+  color: var(--accent);
+  font-size: 13px;
+  min-height: 44px;
+}
+.dining summary b {
+  font-weight: 650;
+}
+.booking .dining summary svg:last-child {
+  margin: 0;
+  width: 14px;
+}
+.step-actions .dining[open] {
+  flex: 0 0 calc(100% + var(--indent));
+  max-width: calc(100% + var(--indent));
+  margin: 8px 0 8px calc(0px - var(--indent));
+}
+.dining[open] {
+  padding: 0 14px 10px;
+  background: var(--soft);
+  border-radius: 14px;
+}
+.dining[open] select {
+  background: var(--bg);
+}
+.dining h4 {
+  margin: 14px 0 8px;
+}
+.tomorrow {
+  flex-wrap: nowrap;
+  gap: 8px;
+  color: var(--accent);
+  border-bottom: 1px solid var(--line);
+}
+.tomorrow svg {
   width: 17px;
-  height: 17px;
-  flex-shrink: 0;
 }
 #bookingOverview {
   margin: 20px 0;
@@ -2062,9 +2141,6 @@ select {
   border-bottom: 1px solid var(--line);
 }
 @media (max-width: 360px) {
-  .reservation-shortcut svg:first-child {
-    display: none;
-  }
   .entry-row aside {
     font-size: 12px;
   }
@@ -12668,12 +12744,6 @@ function applyMeal(d) {
       );
     }
   }
-  const info = [v.name, v.at, status].join(' · ');
-  for (const b of d.brief) {
-    if (b.h.startsWith('🍽')) b.lines = [info, v.text];
-    if (b.h.startsWith('🔔') && !stops.some((s) => !s.meal && s.agenda?.some((e) => e.status)))
-      b.lines = d.reminder ? [d.reminder.label + ' · ' + d.reminder.status, info] : [info];
-  }
 }
 function updateMealSummary(trip) {
   const rows = [];
@@ -12687,7 +12757,7 @@ function updateMealSummary(trip) {
   }
   if (rows.length) trip.antes[1].rows = rows;
 }
-function diningOptions(d) {
+function diningOptions(d, omitted = false) {
   const data = diningDays.get(d);
   if (!data) return '';
   const { places, choice, unsaved } = data;
@@ -12696,7 +12766,11 @@ function diningOptions(d) {
   const others = places.filter((v) => v !== choice);
   const open = others.filter((v) => ['waiting', 'replied', 'booked'].includes(v.state));
   const offers = d.key === 'n30';
-  return `<details class="dining"><summary><b>${choice.id === 'home' || choice.afterDrive ? L('Cambiar el plan de comida', 'Change lunch plans') : L('Elegir restaurante y gestionar reserva', 'Choose restaurant and track booking')}</b>${ic('down')}</summary>
+  const action =
+    choice.ll && choice.state !== 'free'
+      ? L('Gestionar', 'Manage')
+      : L('Cambiar comida', 'Change lunch');
+  return `<details id="mealOptions" class="dining"><summary><b>${action}</b>${ic('down')}</summary>
  <label>${L('Comida', 'Lunch')}<select id="mealChoice">${places.map((v) => option(v.id, v.at + ' · ' + short(v.name), v === choice)).join('')}</select></label>
  ${
    choice.ll && choice.state !== 'choose' && choice.state !== 'free'
@@ -12708,8 +12782,10 @@ function diningOptions(d) {
      : ''
  }
  <p>${unsaved ? L('No se pudo guardar en este navegador.', 'Could not save in this browser.') : L('Solo se guarda en este navegador. Cambiar el plan no reserva ni cancela mesas.', 'Saved in this browser only. Changing plans does not book or cancel tables.')}</p>
- ${open.map((v) => `<p><b>${esc(v.name)} · ${mealStatus(v)}</b></p>`).join('')}
- ${[choice, ...others].map((v) => `<article><b>${v.at} · ${esc(v.name)}</b><p>${esc(v.text)}</p><footer>${v.links.map(bookingLink).join('')}${v.ll && v.id !== 'home' ? external(gmSearch(v.name.replace(' · ', ', ')), L('Ver en Maps ↗', 'View on Maps ↗'), '') : ''}</footer></article>`).join('')}
+ <p>${esc(choice.text)}</p>
+ <footer>${omitted ? choice.links.map(bookingLink).join('') : ''}${choice.ll && choice.id !== 'home' ? external(gmSearch(choice.name.replace(' · ', ', ')), L('Ver en Maps ↗', 'View on Maps ↗'), '') : ''}</footer>
+ <h4>${L('Otras opciones', 'Other options')}</h4>
+ ${others.map((v) => `<article><b>${v.at} · ${esc(v.name)}${open.includes(v) ? ' · ' + esc(mealStatus(v)) : ''}</b><p>${esc(v.text)}</p><footer>${v.links.map(bookingLink).join('')}${v.ll && v.id !== 'home' ? external(gmSearch(v.name.replace(' · ', ', ')), L('Ver en Maps ↗', 'View on Maps ↗'), '') : ''}</footer></article>`).join('')}
  <p>${L('Precios orientativos. Confirma el servicio en festivos.', 'Indicative prices. Check holiday service.')} ${offers ? L('Sin descuento verificado en TheFork para esta comida.', 'No verified TheFork discount for this lunch.') : ''}</p>
  </details>`;
 }
@@ -12736,13 +12812,70 @@ function bindDining(d) {
       data.unsaved = JSON.stringify(store.get(data.key, null)) !== JSON.stringify(value);
       applyMeal(d);
       updateMealSummary(T);
-      syncTicketNotes();
       refresh();
-      $(el.id)?.focus({ preventScroll: true });
+      const input = $(el.id) || $('mealChoice');
+      input.focus({ preventScroll: true });
+      input.scrollIntoView({ block: 'nearest' });
     };
   }
 }
 initialiseMeals(LT.find((t) => t.id === 'navidad26'));
+
+function visitTip(d, stop, part) {
+  switch (stop.id) {
+    case 'm23c':
+      return stop.venue === 'puente' && stop.mealState !== 'booked' ? d.notes[0] : '';
+    case 'pendo':
+      return L(
+        'Valida a las 11:30. Después, ve directo a Comillas.',
+        'Validate at 11:30. After the tour, head straight to Comillas.',
+      );
+    case 'm26com':
+      return skipped(d).includes('c-sobrellano')
+        ? ''
+        : L('Sal a las 15:00 para llegar a Sobrellano.', 'Leave at 15:00 for Sobrellano.');
+    case 'm30c':
+      return skipped(d).includes('lierganes')
+        ? ''
+        : L('Sal a las 15:30 hacia Liérganes.', 'Leave at 15:30 for Liérganes.');
+    case 'c-sobrellano':
+      return L(
+        'Valida la entrada en taquilla a las 15:10.',
+        'Validate your ticket at the desk at 15:10.',
+      );
+    case 'capricho':
+      return L(
+        'Hora orientativa. Cierra a las 19:30.',
+        'Suggested time with flexible entry. Closes at 19:30.',
+      );
+    case 'svicente':
+      return d.notes[2];
+    case 'c-cuevas':
+      if (!part) return d.notes[0];
+      if (part === 1)
+        return L(
+          'Sal a las 12:20. Sigue el sendero de 620 m para llegar a Las Monedas a las 12:35.',
+          'Leave at 12:20. Walk the 620 m trail to reach Las Monedas at 12:35.',
+        );
+      return '';
+    case 'cabarga':
+      return d.notes[1];
+    case 'covalanas':
+      return d.notes[0];
+    case 'cullalvera':
+      return L(
+        'Llega a las 12:45. Sin cambios ni devoluciones.',
+        'Arrive by 12:45. No changes or refunds.',
+      );
+    case 'pozalagua':
+      return L(
+        'Sal de Ramales a las 16:15 para llegar antes de las 16:45.',
+        'Leave Ramales at 16:15 to arrive before 16:45.',
+      );
+    default:
+      return '';
+  }
+}
 
 // Public opening calendars checked 20 December 2026. A listed tour is not a reservation.
 function bookingAdvice(d) {
@@ -12750,22 +12883,13 @@ function bookingAdvice(d) {
   const tickets = [L('Taquilla', 'Tickets') + ' · 942 59 84 25', 'tel:+34942598425'];
   const items = {
     n23: [
-      L('Antes de salir', 'Before departure'),
       L(
         'Guarda las entradas para consultarlas sin conexión. Revisa la A-67 antes de salir.',
         'Save your tickets for offline access. Check the A-67 before departure.',
       ),
       ['DGT', 'https://infocar.dgt.es/etraffic/'],
     ],
-    n24: [
-      L('Reservar ya · comida del 24', 'Book ahead · lunch on the 24th'),
-      L(
-        'Si no hay respuesta, busca mesa en el pueblo al llegar.',
-        'If you get no reply, look for a table on arrival.',
-      ),
-    ],
     n25: [
-      L('Confirmar ahora · Navidad', 'Confirm ahead · Christmas'),
       L(
         'Rioseco permite la visita libre con luz de día. Decide el trayecto la víspera y comprueba la carretera al salir.',
         'Rioseco allows self-guided visits during daylight. Decide the route the night before and check roads again before leaving.',
@@ -12774,23 +12898,11 @@ function bookingAdvice(d) {
       ['DGT', 'https://infocar.dgt.es/etraffic/'],
     ],
     n26: [
-      'El Pendo · Comillas',
-      L(
-        'Sal del restaurante a las 15:00. Gravalosa y Gurea atienden por teléfono. Las 16:30 son orientativas con la entrada libre de El Capricho.',
-        'Leave the restaurant at 15:00. Phone booking only for these two options. With flexible entry, 16:30 is a suggested time for El Capricho.',
-      ),
+      L('Gravalosa y Gurea atienden por teléfono.', 'Gravalosa and Gurea take bookings by phone.'),
       tickets,
     ],
-    n27: [
-      'Puente Viesgo',
-      L(
-        'El Castillo termina hacia las 12:20. Ve directamente a Las Monedas por el sendero de 620 m para estar en la puerta a las 12:35. Sal a las 15:30 para el paseo por Liérganes.',
-        'El Castillo finishes around 12:20. Follow the 620 m path straight to Las Monedas to be at the entrance by 12:35. Leave at 15:30 for Liérganes.',
-      ),
-      tickets,
-    ],
+    n27: ['', tickets],
     n28: [
-      'Asón',
       diningDays.get(d)?.choice.id === 'packed'
         ? L(
             'Lleva el bocata y sal del Asón hacia las 12:50. Come al llegar a La Arnía y empieza el paseo a las 15:00. Si descartas la costa, puedes elegir comer en casa.',
@@ -12808,7 +12920,6 @@ function bookingAdvice(d) {
       ['DGT', 'https://infocar.dgt.es/etraffic/'],
     ],
     n29: [
-      'Frías',
       L(
         'Ojo Guareña queda fuera de la ruta por cierre de temporada.',
         'Ojo Guareña is closed for the season and excluded from the route.',
@@ -12816,34 +12927,18 @@ function bookingAdvice(d) {
       [L('Cierre de Ojo Guareña', 'Ojo Guareña closure'), 'https://www.cuevaojoguarena.com/'],
     ],
     n30: [
-      'Ramales',
-      [
-        !skipped(d).includes('covalanas') &&
-          L(
+      skipped(d).includes('covalanas')
+        ? ''
+        : L(
             'La salida temprana deja tiempo para subir a pie a Covalanas.',
             'The early start allows time to walk up to Covalanas.',
           ),
-        !skipped(d).includes('cullalvera') &&
-          L(
-            'Llega a Cullalvera a las 12:45. La entrada no admite cambios ni devoluciones.',
-            'Reach Cullalvera by 12:45. Tickets cannot be changed or refunded.',
-          ),
-        !skipped(d).includes('pozalagua') &&
-          L(
-            'Sal de Ramales a las 16:15 para llegar a Pozalagua antes de las 16:45. Con la compra online puedes visitarla aunque vayas solo.',
-            'Leave Ramales at 16:15 to reach Pozalagua by 16:45. Online booking guarantees the tour even for one visitor.',
-          ),
-      ]
-        .filter(Boolean)
-        .join(' '),
       tickets,
     ],
     n31: [
-      'Santillana',
       L('Consulta si hay menú especial de Nochevieja.', 'Check for a special New Year’s Eve menu.'),
     ],
     n1: [
-      L('Antes de volver', 'Before returning'),
       L(
         'Revisa el estado de la A-67 en Reinosa la noche anterior y antes de arrancar.',
         'Check the A-67 at Reinosa the night before and before setting off.',
@@ -12852,33 +12947,35 @@ function bookingAdvice(d) {
     ],
   };
   if (!items[d.key]) return '';
-  const [, advice, ...links] = items[d.key];
-  const omit = skipped(d);
-  const reminder = d.reminder && !ticketBought(d.reminder) ? d.reminder : null;
-  const next = D[D.findIndex((day) => day.key === d.key) + 1];
-  if (reminder && next && !skipped(next).includes(reminder.stopId)) {
-    links.unshift([
-      L('Comprar para mañana · ', 'Buy for tomorrow · ') + reminder.label,
-      reminder.links[0].url,
-    ]);
-  }
-  const rows = [
-    ...(d.lunch ? [d.lunch] : []),
-    ...d.stops.filter((s) => !omit.includes(s.id)).flatMap((s) => s.agenda || []),
-  ].sort((a, b) => a.at.localeCompare(b.at));
-  return `<button type="button" class="reservation-shortcut" id="showBookings">${ic('cal')}<b>${L('Mis reservas', 'My bookings')}</b><span>${purchaseSummary()}</span>${ic('r')}</button><details class="booking" open><summary>${ic('cal')}<b>${L('Horarios y reservas', 'Schedule and bookings')}</b>${ic('down')}</summary>${agendaRows(rows)}<p>${advice}</p><div>${links.map(([label, url]) => (url.startsWith('tel:') ? `<a href="${url}">${label}</a>` : external(url, label + ' ↗', ''))).join('')}</div>${diningOptions(d)}</details>`;
+  const [advice, ...links] = items[d.key];
+  const actions = links.map(([label, url]) => bookingLink({ label, url })).join('');
+  return (advice ? `<p>${esc(advice)}</p>` : '') + (actions ? `<footer>${actions}</footer>` : '');
+}
+
+function tomorrowTicket(d) {
+  const e = d.reminder;
+  const next = D[D.indexOf(d) + 1];
+  if (!e || ticketBought(e) || !next || skipped(next).includes(e.stopId)) return '';
+  return `<div class="tomorrow">${ic('ticket')}${bookingLink({ ...e.links[0], label: L('Comprar para mañana · ', 'Buy for tomorrow · ') + e.label })}</div>`;
+}
+
+function bookingState(e) {
+  return ticketBought(e)
+    ? { ...e, confirmed: true, status: L('✓ Comprada', '✓ Purchased'), links: [] }
+    : e;
+}
+
+function statusText(e) {
+  if (!e?.status) return '';
+  return `<small class="${e.confirmed ? 'confirmed' : e.tableBooked ? 'table-booked' : ''}">${esc(e.status)}</small>`;
 }
 
 function agendaRows(rows) {
   return rows
-    .map((e) =>
-      ticketBought(e)
-        ? { ...e, confirmed: true, status: L('✓ Comprada', '✓ Purchased'), links: [] }
-        : e,
-    )
+    .map(bookingState)
     .map(
-      ({ at, label, links, status, confirmed, tableBooked }) =>
-        `<div class="agenda-row"><time>${at}</time><span>${esc(label)}${status ? `<small class="${confirmed ? 'confirmed' : tableBooked ? 'table-booked' : ''}">${esc(status)}</small>` : ''}</span><aside>${links.map(bookingLink).join('')}</aside></div>`,
+      (e) =>
+        `<div class="agenda-row"><time>${e.at}</time><span>${esc(e.label)}${statusText(e)}</span><aside>${e.links.map(bookingLink).join('')}</aside></div>`,
     )
     .join('');
 }
@@ -12914,29 +13011,6 @@ function purchaseSummary() {
     ' €'
   );
 }
-function syncTicketNotes() {
-  for (const d of D) {
-    const block = d.brief?.find((b) => b.h.startsWith('🔔'));
-    if (!block) continue;
-    const visits = d.stops
-      .filter((s) => !s.meal)
-      .flatMap((s) => s.agenda || [])
-      .filter((e) => e.confirmed || e.ticketId);
-    if (visits.length)
-      block.lines = visits.map((e) =>
-        [e.label, e.at, ticketBought(e) ? L('✓ Comprada', '✓ Purchased') : e.status].join(' · '),
-      );
-    if (d.reminder) {
-      const v = diningDays.get(d)?.choice;
-      block.lines = [
-        d.reminder.label +
-          ' · ' +
-          (ticketBought(d.reminder) ? L('✓ Comprada', '✓ Purchased') : d.reminder.status),
-      ];
-      if (v) block.lines.push([v.name, v.at, mealStatus(v)].join(' · '));
-    }
-  }
-}
 function bookingOverview() {
   const tickets = ticketEntries();
   const pending = tickets.filter(({ e }) => !e.confirmed && !ticketBought(e));
@@ -12944,15 +13018,15 @@ function bookingOverview() {
   const stamp = (d, at) => esc([d.label, at].join(' · '));
   const toggle = (e) =>
     `<button type="button" class="mark-ticket" data-ticket="${e.ticketId}">${ticketBought(e) ? L('Deshacer', 'Undo') : L('Ya la compré', 'Mark purchased')}</button>`;
-  const title = (i, name, when, subtitle) =>
-    `<button type="button" data-booking-day="${i}" class="entry-day"><small>${when}</small><b>${esc(name)}</b><span>${esc(subtitle)}</span></button>`;
+  const title = (i, name, when, subtitle, stop, part = 0) =>
+    `<button type="button" data-booking-day="${i}" data-target="${esc(stop)}" data-part="${part}" class="entry-day"><small>${when}</small><b>${esc(name)}</b><span>${esc(subtitle)}</span></button>`;
   const ticketRow = ({ e, d, i, stop }) => {
     const bought = e.confirmed || ticketBought(e);
     const omit = skipped(d).includes(stop);
     const note =
       (omit ? L('Fuera de ruta · ', 'Not on route · ') : '') +
       (ticketBought(e) ? L('✓ Comprada', '✓ Purchased') : e.status);
-    return `<article class="entry-row ${bought ? 'ready' : ''}">${title(i, e.label, stamp(d, e.at), note)}
+    return `<article class="entry-row ${bought ? 'ready' : ''}">${title(i, e.label, stamp(d, e.at), note, stop, d.stops.find((s) => s.id === stop).agenda.indexOf(e))}
    ${e.ticketId ? `<aside>${bought ? '' : bookingLink({ ...e.links[0], label: L('Comprar', 'Buy') + ' · ' + e.euros + ' €' })}${toggle(e)}</aside>` : ''}</article>`;
   };
   const groups = [
@@ -12992,7 +13066,7 @@ function bookingOverview() {
                   .map(bookingLink)
                   .join('')
               : '';
-            return `<article class="entry-row ${['booked', 'free'].includes(id) ? 'ready' : ''}">${title(i, v.name, stamp(d, v.at), note)}<aside>${actions}</aside></article>`;
+            return `<article class="entry-row ${['booked', 'free'].includes(id) ? 'ready' : ''}">${title(i, v.name, stamp(d, v.at), note, 'meal')}<aside>${actions}</aside></article>`;
           })
           .join('')
       );
@@ -13012,9 +13086,16 @@ function bindOverview() {
   for (const b of root.querySelectorAll('[data-booking-day]'))
     b.onclick = () => {
       chooseDay(+b.dataset.bookingDay);
-      const panel = $('dayv').querySelector('.booking');
-      panel.open = true;
-      panel.scrollIntoView({ block: 'start' });
+      const id = b.dataset.target;
+      const panel = id === 'meal' ? $('mealOptions') : $('step-' + id + '-' + b.dataset.part);
+      const target =
+        panel ||
+        [...$('dayv').querySelectorAll('[data-restore]')].find((el) => el.dataset.restore === id) ||
+        $('itinerary');
+      if (panel?.tagName === 'DETAILS') panel.open = true;
+      const focus = target.querySelector('summary, button') || target;
+      focus.focus({ preventScroll: true });
+      focus.scrollIntoView({ block: 'center' });
     };
   for (const b of root.querySelectorAll('[data-ticket]'))
     b.onclick = () => {
@@ -13026,7 +13107,6 @@ function bindOverview() {
         b.textContent = L('Error al guardar', 'Could not save');
         return;
       }
-      syncTicketNotes();
       refresh(false);
       renderTrip();
       $('bookingOverview').focus({ preventScroll: true });
@@ -13051,8 +13131,19 @@ function focusStop() {
     minute = now.getHours() * 60 + now.getMinutes();
   const i = P.seq.findIndex((s) => P.times[s.id].dep > minute);
   if (i < 0) return null;
-  const delta = Math.ceil(P.times[P.seq[i].id].arr - minute);
-  return { i, label: delta > 0 ? L('En ', 'In ') + fmtMin(delta) : L('Ahora', 'Now') };
+  const stop = P.seq[i];
+  const events = stop.agenda || [];
+  const part = Math.max(
+    0,
+    events.findLastIndex((e) => toMin(e.at) <= minute),
+  );
+  const delta = Math.ceil(P.times[stop.id].arr - minute);
+  return {
+    i,
+    part,
+    name: events.length > 1 ? events[part].label : stop.name,
+    label: delta > 0 ? L('En ', 'In ') + fmtMin(delta) : L('Ahora', 'Now'),
+  };
 }
 function renderDays() {
   $('days').className = 'dates';
@@ -13065,38 +13156,118 @@ function renderDays() {
     .forEach((b) => (b.onclick = () => chooseDay(+b.dataset.i)));
   $('days').scrollLeft = (Math.max(0, day - 3) * $('days').clientWidth) / 7;
 }
+// A single route pin may represent several timed visits (e.g. Puente Viesgo).
+// Keep the booked time fixed even when the route estimate slips.
+function planRow({
+  at,
+  name,
+  meta = '',
+  duration = '',
+  event,
+  stop,
+  index,
+  first = false,
+  part = 0,
+  meal = '',
+  note = '',
+}) {
+  const e = event && bookingState(event);
+  const photo =
+    stop &&
+    (stop.agenda?.length > 1
+      ? selected(stop).find((p) => p.title.split(' · ')[0] === event.label)
+      : selected(stop)[0]);
+  const purchase = e?.ticketId && !e.confirmed;
+  const status = purchase ? '' : statusText(e);
+  const clock = `<span class="step-time"><time>${esc(at)}</time>${duration ? `<span>${esc(duration)}</span>` : ''}</span>`;
+  const image = photo
+    ? `<img loading="lazy" src="${esc(preview(photo))}" alt="" onerror="this.hidden=true">`
+    : stop
+      ? ic('r')
+      : '';
+  const body = `${clock}<i class="pin"></i>
+   <span><b>${esc(name)}</b>${status}${meta ? `<span class="sub">${esc(meta)}</span>` : ''}</span>${image}`;
+  const line = stop
+    ? `<button type="button" class="line" id="row-${index}${part ? '-' + part : ''}" data-stop="${index}">${body}</button>`
+    : `<div class="line">${body}</div>`;
+  // The official website remains in the stop sheet for completed bookings.
+  const links = (e?.links || [])
+    .filter((l) => !e.confirmed || l.label !== 'Web')
+    .map((l) => bookingLink(purchase ? { ...l, label: e.status + ' · ' + e.euros + ' €' } : l))
+    .join('');
+  const rain = rainMode && stop?.rain && !part ? `<p class="rain">${esc(stop.rain)}</p>` : '';
+  return `<li class="step${first ? ' first' : ''}${e ? ' agenda-row' : ''}" ${stop ? `id="step-${esc(stop.id)}-${part}"` : ''}>
+    ${line}
+    ${links || meal ? `<div class="step-actions">${links}${meal}</div>` : ''}
+    ${note ? `<p class="step-note">${esc(note)}</p>` : ''}${rain}
+  </li>`;
+}
 function timeline(d) {
   const fx = focusStop(),
-    extra = isX(d);
-  const rows = P.seq.map((s, i) => {
-    const t = P.times[s.id],
-      on = fx ? fx.i === i : !i;
-    const meta = [
-      fx?.i === i ? fx.label : '',
-      s.agenda?.find((e) => e.confirmed)?.status,
-      stopDuration(s),
-      t.label,
-      picks.checks[s.id] ? L('Revisar pin', 'Check pin') : '',
-      t.wait > 20 ? fmtMin(t.wait) + L(' de margen', ' early') : '',
-      s.closed ? L('Cerrado', 'Closed') : '',
-    ]
-      .filter(Boolean)
-      .join(' · ');
-    const photo = selected(s)[0];
-    return `<button type="button" id="row-${i}" class="line ${on ? 'first' : ''}" data-stop="${i}">
-      <time>${extra || t.arr == null ? String(i + 1).padStart(2, '0') : hhmm(t.arr)}</time><i class="pin"></i>
-      <span><b>${esc(clean(s.name))}</b><span class="sub">${esc(meta)}</span>
-      ${rainMode && s.rain ? `<span class="sub rain">${esc(s.rain)}</span>` : ''}</span>
-      ${photo ? `<img loading="lazy" src="${esc(preview(photo))}" alt="" onerror="this.hidden=true">` : ic('r')}</button>`;
-  });
-  if (P.pause) {
-    const i = P.seq.findIndex((s) => s.id === d.lunch.before);
-    rows.splice(
-      i < 0 ? rows.length : i,
-      0,
-      `<div class="line"><time>${hhmm(P.pause.arr)}</time><i class="pin"></i><div><b>${esc(d.lunch.label)}</b><span class="sub">${fmtMin(d.lunch.minutes)}</span></div></div>`,
+    extra = isX(d),
+    hasBookings = T.id === 'navidad26';
+  const rows = [];
+  function lunch() {
+    rows.push(
+      planRow({
+        at: hhmm(P.pause.arr),
+        name: d.lunch.label,
+        duration: fmtMin(d.lunch.minutes),
+        meta: [
+          hhmm(P.pause.arr) !== d.lunch.at && d.lunch.at
+            ? L('Prevista a las ', 'Planned for ') + d.lunch.at
+            : '',
+        ]
+          .filter(Boolean)
+          .join(' · '),
+        event: d.lunch,
+        meal: diningOptions(d),
+      }),
     );
   }
+  for (const [index, stop] of P.seq.entries()) {
+    if (P.pause && d.lunch.before === stop.id) lunch();
+    const t = P.times[stop.id],
+      events = stop.agenda?.length ? stop.agenda : [null];
+    const arrival = extra || t.arr == null ? String(index + 1).padStart(2, '0') : hhmm(t.arr);
+    for (const [part, event] of events.entries()) {
+      const at = event?.at || arrival;
+      const duration = stopDuration(stop) || '';
+      const compact = events.length === 1 && duration.length <= 6;
+      const meta = part
+        ? ''
+        : [
+            events.length > 1 && duration
+              ? L('Taquilla y cuevas · ', 'Ticket desk and caves · ') + duration
+              : compact
+                ? ''
+                : duration,
+            t.label,
+            event && arrival !== at ? L('Llegada estimada ', 'Estimated arrival ') + arrival : '',
+            picks.checks[stop.id] ? L('Revisar pin', 'Check pin') : '',
+            t.wait > 20 ? fmtMin(t.wait) + L(' de margen', ' early') : '',
+            stop.closed ? L('Cerrado', 'Closed') : '',
+          ]
+            .filter(Boolean)
+            .join(' · ');
+      rows.push(
+        planRow({
+          at,
+          name: events.length > 1 ? event.label : clean(stop.name),
+          meta,
+          duration: compact ? duration : '',
+          event,
+          stop,
+          index,
+          part,
+          first: fx ? fx.i === index && fx.part === part : !index && !part,
+          meal: stop.meal ? diningOptions(d) : '',
+          note: hasBookings ? visitTip(d, stop, part) : '',
+        }),
+      );
+    }
+  }
+  if (P.pause && !P.seq.some((s) => s.id === d.lunch.before)) lunch();
   if (!extra && (P.end != null || d.endLbl)) {
     const end =
       T.kind === 'road'
@@ -13105,16 +13276,34 @@ function timeline(d) {
           : d.endLbl
         : d.endLbl || L('Fin del día', 'End of day');
     rows.push(
-      `<div class="line"><time>${P.end == null ? '' : hhmm(P.end)}</time><i class="pin"></i><div><b>${esc(end)}</b><span class="sub">${P.end == null ? '' : L('Hora estimada', 'Estimated time')}</span></div></div>`,
+      planRow({
+        at: P.end == null ? '' : hhmm(P.end),
+        name: end,
+        meta: P.end == null ? '' : L('Hora estimada', 'Estimated time'),
+      }),
     );
   }
-  return `<div class="timeline">${rows.join('')}</div>`;
+  const access = hasBookings
+    ? `<button type="button" id="showBookings">${L('Mis reservas', 'My bookings')}${ic('r')}</button>`
+    : '';
+  return `<section id="itinerary" tabindex="-1" class="${hasBookings ? 'booking' : ''}">
+    <header><h2>${extra ? L('Lugares', 'Places') : L('Plan del día', 'Day plan')}</h2>${access}</header>
+    ${hasBookings ? tomorrowTicket(d) : ''}
+    <ol class="timeline">${rows.join('')}</ol>
+    ${P.omitted.some((s) => s.meal) ? diningOptions(d, true) : ''}
+  </section>`;
 }
 function dailyNotes(d) {
-  if (!d.brief?.length) return '';
-  const content = d.brief
+  const advice = bookingAdvice(d);
+  const content = (d.brief || [])
+    .filter((b) => T.id !== 'navidad26' || !/^(🔔|⏱|⏰|🍽)/u.test(b.h))
     .map((b) => {
       let text = detailContent(b);
+      if (T.id === 'navidad26' && b.h.startsWith('🎯')) {
+        if (d.key === 'n26') return '';
+        const lines = b.lines.filter((line) => !d.notes?.includes(line));
+        return lines.length ? detailContent({ ...b, lines }) : '';
+      }
       if (d.walkOnly && b.h.includes('⏱'))
         text = `<p>${startOf(d)} → ~${hhmm(P.end)} · ${L('A pie', 'Walk')}</p>`;
       else if (T.kind === 'road' && b.h.includes('⏱'))
@@ -13131,7 +13320,8 @@ function dailyNotes(d) {
       return `<h4>${esc(b.h.replace(/^[^A-Za-zÁÉÍÓÚÑ]+/u, ''))}</h4>${text}`;
     })
     .join('');
-  return `<details id="brief" class="brief"><summary>${L('Leer la noche antes', 'Read the night before')}</summary>${content}</details>`;
+  if (!content && !advice) return '';
+  return `<details id="brief" class="brief"><summary>${L('Leer la noche antes', 'Read the night before')}</summary>${advice}${content}</details>`;
 }
 function warnings(d) {
   const items = [];
@@ -13165,7 +13355,10 @@ function warnings(d) {
         ' · ' +
         P.night.map((s) => esc(s.name)).join(', '),
     );
-  if (d.notes?.length) {
+  if (
+    d.notes?.length &&
+    !(T.id === 'navidad26' && ['n23', 'n24', 'n26', 'n27', 'n30'].includes(d.key))
+  ) {
     const notes = d.notes;
     items.push(...(laterStart(d) ? notes.slice(1) : notes));
   }
@@ -13233,9 +13426,8 @@ function renderDay() {
    </div>
    ${current && resume && resume.day !== day ? `<button class="text" id="resume">${L('Retomar', 'Resume')} · ${esc(D[resume.day].label || D[resume.day].title)}</button>` : ''}
    ${!current && todayIndex(T) >= 0 ? `<button class="text" id="today">${L('Volver a hoy', 'Today')}</button>` : ''}
-   ${next ? `<div class="live"><button type="button" data-stop="${fx.i}"><span class="caps">${fx.label}</span><b>${esc(next.name)}</b></button>${external(gmTo(next.destination || next.ll, mode(next)), ic('go') + (picks.checks[next.id] ? L('Ir al pin', 'Route to pin') : L('Llévame', 'Directions')), 'primary')}</div>` : ''}
+   ${next ? `<div class="live"><button type="button" data-stop="${fx.i}" data-part="${fx.part}"><span class="caps">${fx.label}</span><b>${esc(fx.name)}</b></button>${external(gmTo(next.destination || next.ll, mode(next)), ic('go') + (picks.checks[next.id] ? L('Ir al pin', 'Route to pin') : L('Llévame', 'Directions')), 'primary')}</div>` : ''}
    ${!extra ? '<details id="weather" class="forecast"><summary></summary><div class="forecast-body"></div></details>' : ''}
-   ${bookingAdvice(d)}
    ${warnings(d)}
    ${timeline(d)}
    ${P.omitted
@@ -13652,7 +13844,6 @@ function openTrip(id, key, stop) {
   const switching = T !== t;
   T = t;
   D = t.days;
-  if (t.id === 'navidad26') syncTicketNotes();
   // Resolve links saved before excursions were rearranged.
   if (stop && t.id === 'navidad26') {
     const actualDay = D.find((d) => d.stops.some((s) => s.id === stop));
@@ -13834,7 +14025,9 @@ function tick() {
     const label = $('dayv').querySelector('.live .caps');
     if (
       (current?.label || '') !== (label?.textContent || '') ||
-      (current && label?.parentElement.dataset.stop !== String(current.i))
+      (current &&
+        (label?.parentElement.dataset.stop !== String(current.i) ||
+          label?.parentElement.dataset.part !== String(current.part)))
     )
       refresh(false);
   }
