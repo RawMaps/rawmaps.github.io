@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101c1a" id="tc">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RawMaps">
 <meta name="robots" content="noindex, nofollow">
@@ -111,6 +112,10 @@ function syncTC() {
   if (accent && accent !== 'militar') root.dataset.accent = accent;
   if (navigator.standalone || matchMedia('(display-mode: standalone)').matches)
     root.classList.add('installed');
+  const phone =
+    /iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 540);
+  root.toggleAttribute('data-phone', phone);
   syncTC();
 }
 </script>
@@ -1144,26 +1149,45 @@ summary {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
-html,
-body {
+/* Only the document owns the viewport height. Fixed descendants on iOS
+   can be anchored to a shorter rectangle than the document. */
+html {
   height: 100%;
+  height: 100vh;
+  height: var(--keyboard-height, 100dvh);
   overflow: hidden;
 }
+html,
+body,
+#app {
+  padding: 0;
+  overscroll-behavior: none;
+}
+body,
 #app {
   position: relative;
-  background: var(--bg);
   height: 100%;
-  height: 100dvh;
+}
+#app {
+  background: var(--bg);
   max-width: 570px;
   margin: auto;
   overflow: hidden;
 }
-/* Fill the installed window with the actual layout, including the bottom edge. */
-.installed #app {
-  position: fixed;
-  inset: 0;
-  height: auto;
-  min-height: 100dvh;
+html[data-phone] #app {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+}
+html[data-phone] #home {
+  position: static;
+  margin-top: var(--st);
+  flex: 1;
+  min-height: 0;
+}
+html[data-phone] #mapOv,
+html[data-phone] .vw {
+  position: absolute;
 }
 @media (min-width: 571px) and (display-mode: browser) {
   html:not(.installed) body {
@@ -2285,7 +2309,7 @@ select {
 
 /* Let the controls themselves reach the edge. Keep their labels centered
    above the home gesture without reserving a strip below the controls. */
-@media (max-width: 959px) and (any-pointer: coarse) {
+@media (max-width: 959px) and (any-pointer: coarse), (max-width: 570px) {
   #home,
   #dayv,
   .ovb,
@@ -2325,6 +2349,40 @@ select {
     padding-inline: 18px;
   }
 }
+
+#screenCheck {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+#screenCheck summary {
+  padding: 14px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+#screenCheck output {
+  display: block;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+#screenCheck p {
+  margin: 8px 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+#screenCheck[open]::after {
+  content: '';
+  display: block;
+  margin-inline: -16px;
+  height: 8px;
+  background: #008aff;
+}
+html[data-phone] .palbox {
+  max-height: calc(100% - var(--st) - 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 </style>
 </head>
 <body>
@@ -2361,7 +2419,9 @@ select {
 </svg>
 
 <div id="app">
-<div class="palov" id="palOv" hidden><div class="palbox"><h4>Colores de la app</h4><div class="palgrid" id="palGrid"></div></div></div>
+<div class="palov" id="palOv" hidden><div class="palbox"><h4>Colores de la app</h4><div class="palgrid" id="palGrid"></div>
+<details id="screenCheck" hidden><summary></summary><output></output><p></p></details>
+</div></div>
   <section id="home" aria-label="Tus mapas">
 
 <div class="bar"><div class="brand"><svg aria-hidden="true"><use href="#i-mark"/></svg>RawMaps</div>
@@ -11907,6 +11967,7 @@ function renderPal() {
     .forEach((b) => (b.onclick = () => setAccent(b.dataset.a)));
 }
 $('palBtn').onclick = () => {
+  $('screenCheck').open = false;
   renderPal();
   tr($('palOv'));
   $('palOv').hidden = false;
@@ -11927,6 +11988,49 @@ function applyTheme(t) {
 $('themeBtn').onclick = () =>
   applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
 applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+
+// Use the visual viewport only when a text keyboard covers the page.
+// A smaller viewport on its own does not indicate a keyboard.
+function fitKeyboard() {
+  const view = window.visualViewport;
+  const root = document.documentElement;
+  const typing = document.activeElement?.matches('input, textarea, [contenteditable=true]');
+  if (typing && view?.scale === 1 && view.height < window.innerHeight - 100)
+    root.style.setProperty('--keyboard-height', view.height + 'px');
+  else root.style.removeProperty('--keyboard-height');
+}
+if (document.documentElement.hasAttribute('data-phone')) {
+  window.visualViewport?.addEventListener('resize', fitKeyboard);
+  document.addEventListener('focusin', fitKeyboard);
+  document.addEventListener('focusout', fitKeyboard);
+
+  // The marker is the bottom of the real layout. No measurements leave the device.
+  const check = $('screenCheck');
+  check.hidden = false;
+  check.querySelector('summary').textContent = L('Comprobar pantalla', 'Check screen');
+  check.querySelector('p').textContent = L(
+    'La línea azul marca el borde de RawMaps. Si ves una franja debajo, haz una captura de la pantalla completa.',
+    'The blue line marks the edge of RawMaps. If there is a gap below it, take a full screenshot.',
+  );
+  function measureScreen() {
+    if (!check.open || $('palOv').hidden) return;
+    const rect = $('app').getBoundingClientRect();
+    const standalone = document.documentElement.classList.contains('installed');
+    const fields = [
+      standalone ? L('App instalada', 'Installed app') : L('Navegador', 'Browser'),
+      L('Pantalla ', 'Screen ') + screen.width + ' × ' + screen.height,
+      L('Ventana ', 'Window ') + innerHeight,
+      L('Visible ', 'Visible ') + Math.round(window.visualViewport?.height || innerHeight),
+      'RawMaps ' + Math.round(rect.height),
+      L('Hueco interior ', 'Inner gap ') + Math.round(innerHeight - rect.bottom) + ' px',
+    ];
+    check.querySelector('output').textContent = fields.join(' · ');
+    check.scrollIntoView({ block: 'end' });
+  }
+  check.addEventListener('toggle', measureScreen);
+  window.addEventListener('resize', measureScreen);
+  window.visualViewport?.addEventListener('resize', measureScreen);
+}
 
 // The daily layers contain their own running order, including stops within a single guided tour.
 function mappedCenter(d) {
