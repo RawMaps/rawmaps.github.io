@@ -1,4 +1,4 @@
-const SHELL = 'rawmaps-shell-fabab1029b02f207';
+const SHELL = 'rawmaps-shell-537b60d9bba7c0ab';
 const ASSETS = [
   './index.html',
   './manifest.json',
