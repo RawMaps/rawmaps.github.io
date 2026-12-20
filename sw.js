@@ -1,10 +1,12 @@
-const SHELL = 'rawmaps-shell-28c85aeeb6e93750';
+const SHELL = 'rawmaps-shell-371dc356e260c171';
 const ASSETS = [
   './index.html',
   './manifest.json',
   './icon-180.png',
   './icon-192.png',
   './icon-512.png',
+  './maskable-512.png',
+  './favicon.ico',
 ];
 self.addEventListener('install', (event) =>
   event.waitUntil(
