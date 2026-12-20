@@ -1158,13 +1158,12 @@ body {
   margin: auto;
   overflow: hidden;
 }
-/* The installed app may have a shorter dynamic viewport than its window.
-   Paint past the home indicator without adding any space to the scroll area. */
+/* Fill the installed window with the actual layout, including the bottom edge. */
 .installed #app {
   position: fixed;
   inset: 0;
   height: auto;
-  box-shadow: 0 env(safe-area-inset-bottom, 0px) var(--bg);
+  min-height: 100dvh;
 }
 @media (min-width: 571px) and (display-mode: browser) {
   html:not(.installed) body {
@@ -1998,20 +1997,23 @@ select {
 }
 
 .single-visit {
-  display:flex;
-  align-items:center;
-  gap:4px 16px;
-  min-height:44px;
-  flex-wrap:wrap;
-  padding:0 0 6px;
-  margin-bottom:8px;
+  display: flex;
+  align-items: center;
+  gap: 4px 16px;
+  min-height: 44px;
+  flex-wrap: wrap;
+  padding: 0 0 6px;
+  margin-bottom: 8px;
 }
 .single-visit small {
-  margin-right:auto;
-  font-size:14px;
-  font-weight:600;
+  margin-right: auto;
+  font-size: 14px;
+  font-weight: 600;
 }
-.single-visit .confirmed,.single-visit .table-booked {color:var(--green);}
+.single-visit .confirmed,
+.single-visit .table-booked {
+  color: var(--green);
+}
 .booking > .agenda-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -2278,6 +2280,49 @@ select {
   }
   .pending-tickets {
     padding: 11px;
+  }
+}
+
+/* Let the controls themselves reach the edge. Keep their labels centered
+   above the home gesture without reserving a strip below the controls. */
+@media (max-width: 959px) and (any-pointer: coarse) {
+  #home,
+  #dayv,
+  .ovb,
+  #stopB,
+  .palbox,
+  .vw .cap,
+  #visitNav {
+    padding-bottom: 0;
+  }
+  .ovb > :last-child {
+    margin-bottom: 0;
+  }
+  .snav {
+    gap: 0;
+    padding: 0;
+    background: var(--soft);
+  }
+  .snav .nb,
+  #sct .primary,
+  #visitSelect,
+  #visitGo {
+    height: 58px;
+    border-radius: 0;
+    border: 0;
+  }
+  .snav .nb {
+    width: 64px;
+  }
+  #visitTools {
+    margin-inline: -16px;
+    gap: 0;
+  }
+  #visitSelect {
+    padding-inline: 16px;
+  }
+  #visitGo {
+    padding-inline: 18px;
   }
 }
 </style>
